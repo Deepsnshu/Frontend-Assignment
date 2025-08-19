@@ -21,8 +21,8 @@ export const products = [
     price: 65.0,
     imageUrl: 'https://placehold.co/600x400/D1FAE5/10B981?text=Denim+Jeans',
     variants: [
-      { color: 'Light Blue', hex: '#BFDBFE', sizes: ['28', '30', '32'] },
-      { color: 'Dark Blue', hex: '#1E40AF', sizes: ['30', '32', '34'] },
+      { color: 'yellow', hex: '#BFDBFE', sizes: ['28', '30', '32'] },
+      { color: 'green', hex: '#1E40AF', sizes: ['30', '32', '34'] },
     ],
   },
   {

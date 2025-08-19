@@ -3,6 +3,7 @@
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useContext(CartContext);
@@ -10,11 +11,13 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition">
-      <img
-        src={product.imageUrl}
-        alt={product.name}
-        className="w-full h-48 object-cover"
-      />
+     <Image
+       src="https://placehold.co/600x400/E0E7FF/3B82F6?text=Classic"
+        alt="Classic T-Shirt"
+        width={600}
+        height={400}
+        unoptimized
+/>
       <div className="p-4">
         <h3 className="text-lg font-semibold">{product.name}</h3>
         <p className="text-gray-600 text-sm mb-2">{product.description}</p>
