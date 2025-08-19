@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { CartContext } from "../../../context/CartContext";
 
 export default function ProductDetailsWrapper({ product }) {
+  const { addToCart } = useContext(CartContext);
   const [selectedColor, setSelectedColor] = useState(null);
   const [selectedSize, setSelectedSize] = useState(null);
 
-  // Selected variant ke hisaab se sizes
   const availableSizes =
     product.variants.find((v) => v.color === selectedColor)?.sizes || [];
 
@@ -24,10 +25,12 @@ export default function ProductDetailsWrapper({ product }) {
               key={variant.color}
               onClick={() => {
                 setSelectedColor(variant.color);
-                setSelectedSize(null); // reset size when color changes
+                setSelectedSize(null);
               }}
               className={`w-8 h-8 rounded-full border-2 ${
-                selectedColor === variant.color ? "border-black" : "border-gray-300"
+                selectedColor === variant.color
+                  ? "border-black"
+                  : "border-gray-300"
               }`}
               style={{ backgroundColor: variant.color.toLowerCase() }}
             />
@@ -58,7 +61,10 @@ export default function ProductDetailsWrapper({ product }) {
       )}
 
       {/* Add to Cart */}
-      <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg mt-6">
+      <button
+        onClick={() => addToCart(product, selectedColor, selectedSize)}
+        className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg mt-6"
+      >
         Add to Cart
       </button>
     </div>

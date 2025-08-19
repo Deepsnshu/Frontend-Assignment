@@ -1,63 +1,63 @@
-// src/context/CartContext.jsx
-'use client';
-
-import React, { createContext, useState, useEffect } from 'react';
+// context/CartContext.js
+"use client";
+import React, { createContext, useState, useEffect } from "react";
 
 export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
+  // localStorage se initial cart load karna
   useEffect(() => {
-    const storedCart = localStorage.getItem('cartItems');
-    if (storedCart) setCartItems(JSON.parse(storedCart));
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart) {
+      setCartItems(JSON.parse(storedCart));
+    }
   }, []);
 
+  // jab bhi cartItems change ho, localStorage update karo
   useEffect(() => {
-    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
+  // Add to cart function
   const addToCart = (product, selectedColor, selectedSize) => {
-    setCartItems((prevItems) => {
-      const existingItemIndex = prevItems.findIndex(
+    if (!selectedColor || !selectedSize) {
+      alert("Please select color and size first!");
+      return;
+    }
+
+    const newItem = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      color: selectedColor,
+      size: selectedSize,
+      quantity: 1,
+    };
+
+    setCartItems((prev) => {
+      // check agar same item already exist karta hai
+      const existingIndex = prev.findIndex(
         (item) =>
-          item.productId === product.id &&
-          item.color === selectedColor &&
-          item.size === selectedSize,
+          item.id === newItem.id &&
+          item.color === newItem.color &&
+          item.size === newItem.size
       );
 
-      if (existingItemIndex >= 0) {
-        const updatedItems = [...prevItems];
-        updatedItems[existingItemIndex].quantity += 1;
-        return updatedItems;
+      if (existingIndex >= 0) {
+        // agar same product/color/size h, quantity +1 kar do
+        const updated = [...prev];
+        updated[existingIndex].quantity += 1;
+        return updated;
+      } else {
+        return [...prev, newItem];
       }
-
-      return [
-        ...prevItems,
-        {
-          id: `${product.id}-${selectedColor}-${selectedSize}`,
-          productId: product.id,
-          name: product.name,
-          price: product.price,
-          color: selectedColor,
-          size: selectedSize,
-          quantity: 1,
-          imageUrl: product.imageUrl,
-        },
-      ];
     });
   };
 
-  const removeFromCart = (itemId) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== itemId));
-  };
-
-  const clearCart = () => setCartItems([]);
-
   return (
-    <CartContext.Provider
-      value={{ cartItems, addToCart, removeFromCart, clearCart }}
-    >
+    <CartContext.Provider value={{ cartItems, setCartItems, addToCart }}>
       {children}
     </CartContext.Provider>
   );
