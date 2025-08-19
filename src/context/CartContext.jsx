@@ -7,7 +7,6 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
-  // localStorage se initial cart load karna
   useEffect(() => {
     const storedCart = localStorage.getItem("cart");
     if (storedCart) {
@@ -15,7 +14,6 @@ export const CartProvider = ({ children }) => {
     }
   }, []);
 
-  // jab bhi cartItems change ho, localStorage update karo
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
@@ -37,7 +35,6 @@ export const CartProvider = ({ children }) => {
     };
 
     setCartItems((prev) => {
-      // check agar same item already exist karta hai
       const existingIndex = prev.findIndex(
         (item) =>
           item.id === newItem.id &&
@@ -46,7 +43,6 @@ export const CartProvider = ({ children }) => {
       );
 
       if (existingIndex >= 0) {
-        // agar same product/color/size h, quantity +1 kar do
         const updated = [...prev];
         updated[existingIndex].quantity += 1;
         return updated;

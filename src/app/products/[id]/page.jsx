@@ -14,8 +14,8 @@ const fetcher = (url) => fetch(url).then((res) => res.json());
    ======================= */
 export function ProductsPage() {
   const { data: products, error, isLoading } = useSWR("/api/products", fetcher, {
-    revalidateOnFocus: false, // page wapas aane par dobara fetch mat karo
-    dedupingInterval: 300000, // 5 min cache
+    revalidateOnFocus: false, 
+    dedupingInterval: 300000, 
   });
 
   if (isLoading) return <p>Loading...</p>;
@@ -34,7 +34,7 @@ export function ProductsPage() {
    2. Product Details (Single)
    =========================== */
 export default async function ProductPage({ params }) {
-  // ✅ params resolve karna zaruri
+  // ✅ params resolve 
   const resolvedParams = await params;
   const { id } = resolvedParams;
 

@@ -6,13 +6,11 @@ export default function ProductClient({ product }) {
     if (product) {
       let viewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
 
-      // Agar product already list me hai to remove kardo
       viewed = viewed.filter((p) => p.id !== product.id);
 
-      // Current product ko sabse upar daal do
       viewed.unshift(product);
 
-      // Sirf 3 hi rakho
+      
       if (viewed.length > 3) {
         viewed = viewed.slice(0, 3);
       }
